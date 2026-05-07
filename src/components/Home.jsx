@@ -9,7 +9,8 @@ const Home = () => {
 
   const [carousel, setCarousel] = useState(null);
   const [products, setProducts] = useState([]);
-  const [bestSelling, setBestSelling] = useState(null);
+  // const [bestSelling, setBestSelling] = useState(null);
+  const [bestSelling, setBestSelling] = useState({ products: [] });
 
   const navigate = useNavigate();
 
@@ -27,13 +28,23 @@ const Home = () => {
       .catch(err => console.log("Carousel Error:", err));
 
     /* PRODUCTS */
+    // axios.get(`${BASE_URL}/api/products`)
+    //   .then(res => setProducts(res.data))
+    //   .catch(err => console.log("Products Error:", err));
     axios.get(`${BASE_URL}/api/products`)
-      .then(res => setProducts(res.data))
+      .then(res => {
+        setProducts(Array.isArray(res.data) ? res.data : []);
+      })
       .catch(err => console.log("Products Error:", err));
 
     /* BEST SELLING */
+    // axios.get(`${BASE_URL}/api/bestselling`)
+    //   .then(res => setBestSelling(res.data))
+    //   .catch(err => console.log("BestSelling Error:", err));
     axios.get(`${BASE_URL}/api/bestselling`)
-      .then(res => setBestSelling(res.data))
+      .then(res => {
+        setBestSelling(res.data || { products: [] });
+      })
       .catch(err => console.log("BestSelling Error:", err));
 
   }, []);
