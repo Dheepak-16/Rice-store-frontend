@@ -69,7 +69,8 @@ const Home = () => {
     <div>
 
       {/* ================= CAROUSEL ================= */}
-      {carousel?.images?.length > 0 && (
+      {/* {carousel?.images?.length > 0 && ( */}
+      {Array.isArray(carousel?.images) && carousel.images.length > 0 && (
         <Carousel fade interval={3000}>
           {carousel.images.map((img, index) => (
             <Carousel.Item key={index}>
@@ -91,7 +92,8 @@ const Home = () => {
 
         <div className="range-grid">
 
-          {products.length > 0 ? (
+          {/* {products.length > 0 ? ( */}
+          {Array.isArray(products) && products.length > 0 ? (
             products.map((item, index) => (
 
               <div
@@ -128,7 +130,8 @@ const Home = () => {
 
         <div className="best-selling-list">
 
-          {bestSelling?.products?.length > 0 ? (
+          {/* {bestSelling?.products?.length > 0 ? ( */}
+          {Array.isArray(bestSelling?.products) && bestSelling.products.length > 0 ? (
             bestSelling.products.map((item, index) => (
 
               <div key={index} className="bs-card">
